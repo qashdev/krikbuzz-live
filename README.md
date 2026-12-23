@@ -2,7 +2,7 @@
 
 A live cricket match centre: a scoreboard that updates on every ball, commentary, over predictions with a leaderboard, fan chat, and "Ask the match".
 
-- Live link: _add after deploying_
+- Live link: https://15-252-255-235.sslip.io
 - Design and trade-offs: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Run it
@@ -21,6 +21,10 @@ npm run build             # the server now serves the app on http://localhost:40
 ```
 
 For work on the web app, run `npm run dev` in `web` while the server runs.
+
+## Deploy it
+
+On a new Ubuntu 24.04 server with ports 80 and 443 open, run [deploy/setup-aws.sh](deploy/setup-aws.sh). Run it again to update. `vercel.json` hosts the web app on Vercel and points it at that server.
 
 ## Test it
 

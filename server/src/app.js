@@ -18,7 +18,7 @@ setInterval(() => asked.clear(), 60_000).unref();
 export function createApp(broadcast) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 'loopback'); // nginx on the same machine passes the real IP
+  app.set('trust proxy', 'loopback'); // Caddy on the same machine passes the real IP
   app.use((req, res, next) => {
     // Any site may call the API. That is safe because login uses a token header, not a cookie.
     res.set({ 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type', 'X-Content-Type-Options': 'nosniff' });

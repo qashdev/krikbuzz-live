@@ -34,8 +34,8 @@ export async function isAbusive(text) {
   if (isObviousAbuse(text)) return true;
   const key = text.toLowerCase();
   if (verdicts.has(key)) return verdicts.get(key);
-  // 1.5 s at most, so chat stays live. If the AI gives no answer, the word list decides.
-  const result = await askLLM({ system: SYSTEM, input: { message: text }, schema: SCHEMA, timeoutMs: 1500 });
+  // About 5 s at most, usually under 1. With no answer from the AI, the word list decides.
+  const result = await askLLM({ system: SYSTEM, input: { message: text }, schema: SCHEMA, timeoutMs: 4000, backupMs: 1000 });
   if (typeof result?.abusive !== 'boolean') return false;
   if (verdicts.size > 2000) verdicts.clear();
   verdicts.set(key, result.abusive);

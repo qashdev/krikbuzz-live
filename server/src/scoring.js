@@ -45,7 +45,7 @@ export function scorecard(balls) {
     if (b.wicketType) {
       card.wickets++;
       bowler.wickets++;
-      batter.out = `${b.wicketType} b ${b.bowler}`;
+      batter.out = b.wicketType === 'bowled' ? `b ${b.bowler}` : `${b.wicketType} b ${b.bowler}`;
     }
   }
   return innings.map(({ legalBalls, batting, bowling, ...card }) => ({

@@ -267,3 +267,24 @@ test('last over is the latest finished one', async () => {
   const { answer } = (await api(demo('ask'), { body: { question: 'What happened in the last over?' } })).body;
   assert.match(answer, new RegExp(`^Over ${ball.over} `));
 });
+
+test('a slow moderation call gets a backup, so abuse is still blocked', async () => {
+  let calls = 0;
+  gemini = (input) => {
+    if (input.message !== 'slow insult') return null;
+    calls++;
+    return calls === 1 ? new Promise((resolve) => setTimeout(() => resolve(null), 3000)) : { abusive: true };
+  };
+  const res = await api(demo('chat'), { token: admin.token, body: { text: 'slow insult' } });
+  assert.equal(res.status, 422);
+  assert.equal(calls, 2);
+  gemini = () => null;
+});
+
+test('ask can compare two players', async () => {
+  gemini = (input) => (input.question ? [{ lookup: 'player', player: 'Dev Kulkarni' }, { lookup: 'player', player: 'Karan Malhotra' }] : null);
+  const { answer, grounded } = (await api(demo('ask'), { body: { question: 'compare dev and karan' } })).body;
+  assert.ok(grounded);
+  assert.match(answer, /Dev Kulkarni.*Karan Malhotra/);
+  gemini = () => null;
+});

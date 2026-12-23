@@ -21,7 +21,7 @@ test('hand-checked over: wide, no-ball four, leg bye, wicket', () => {
     { ...base, wicketType: 'bowled' },
   ]);
   assert.deepEqual([card.runs, card.wickets, card.overs, card.extras], [11, 1, '0.3', 3]);
-  assert.deepEqual([card.batting[0].runs, card.batting[0].balls, card.batting[0].out], [8, 4, 'bowled b Z']);
+  assert.deepEqual([card.batting[0].runs, card.batting[0].balls, card.batting[0].out], [8, 4, 'b Z']);
   assert.deepEqual([card.bowling[0].runs, card.bowling[0].wickets, card.bowling[0].overs], [10, 1, '0.3']);
 });
 
