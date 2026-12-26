@@ -65,6 +65,6 @@ The admin can bowl extra balls with `POST /api/matches/demo/simulate`. On your o
 | 23 Dec | Claude | First version of the server, web app, tests and docs, from the brief |
 | 23 Dec | Claude | AWS setup script, and fixes after testing with real Gemini: slow moderation, comparing players |
 | 24 Dec | Claude | Label on the last match's summary, study notes for the walkthrough |
-| 26 Dec | Claude | Pre-submission check, and separate usage-limit pauses for commentary and live requests |
+| 26 Dec | Claude | Pre-submission check, stricter chat limit and word list, and separate usage-limit pauses for commentary and live requests |
 
 At run time the app uses Gemini for commentary, chat moderation, picking lookups for questions, and innings summaries.

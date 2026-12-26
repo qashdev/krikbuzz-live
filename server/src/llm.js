@@ -20,7 +20,7 @@ async function request(options) {
     }),
   });
   // Over the usage limit: stop asking for a while.
-  if (res.status === 429) pausedUntil[laneOf(options)] = Date.now() + (options.background ? 600_000 : 30_000);
+  if (res.status === 429) pausedUntil[laneOf(options)] = Date.now() + (options.background ? 600_000 : 5_000);
   if (!res.ok) {
     const reason = (await res.json().catch(() => null))?.error?.message ?? '';
     throw new Error(`Gemini answered ${res.status} ${reason.slice(0, 200)}`);

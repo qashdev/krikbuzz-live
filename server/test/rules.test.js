@@ -5,7 +5,7 @@ process.env.DATABASE_URL ??= 'postgres://unused';
 process.env.JWT_SECRET ??= 'test-secret-test-secret-test-secret!';
 const { isFaithful } = await import('../src/commentary.js');
 const { bucketFor, isOpen, nextOver, pointsFor } = await import('../src/predictions.js');
-const { isObviousAbuse, takeSlot } = await import('../src/chat.js');
+const { addWait, isObviousAbuse, takeSlot } = await import('../src/chat.js');
 const { isGrounded } = await import('../src/summary.js');
 
 test('buckets and points', () => {
@@ -42,12 +42,24 @@ test('a summary with a number that is not in the facts is refused', () => {
 });
 
 test('word list catches disguises but not cricket talk', () => {
-  for (const text of ['ch.u.t.i.y.a', 'you b1tch', 'f**k off', 'MADARCHOD']) assert.ok(isObviousAbuse(text), text);
-  for (const text of ['what a shot', 'Rane is rubbish today', 'Shikhar hit it', 'class innings, 45 off 30', 'Assam fans here']) assert.equal(isObviousAbuse(text), false, text);
+  for (const text of ['ch.u.t.i.y.a', 'you b1tch', 'f**k off', 'MADARCHOD', 'you are an idiot', 'You stupid loser', 'tu bewakoof hai', 'I will kill you', 'shut up']) assert.ok(isObviousAbuse(text), text);
+  for (const text of ['what a shot', 'Rane is rubbish today', 'Shikhar hit it', 'class innings, 45 off 30', 'Assam fans here', 'what a stupid shot', 'that was a useless over', 'he will find the gap', 'your team is winning']) assert.equal(isObviousAbuse(text), false, text);
 });
 
 test('5 messages in 10 seconds, then the window slides', () => {
   const results = [0, 1, 2, 3, 4, 5].map((t) => takeSlot('u1', 1000 + t));
   assert.deepEqual(results, [true, true, true, true, true, false]);
   assert.equal(takeSlot('u1', 11_001), true);
+});
+
+test('a slow check does not let a sixth message through', () => {
+  let now = 50_000;
+  const results = [];
+  for (let i = 0; i < 6; i++) {
+    results.push(takeSlot('slow', now));
+    now += 3000; // each message waits 3 s for moderation
+    addWait('slow', 3000, now);
+  }
+  assert.deepEqual(results, [true, true, true, true, true, false]);
+  assert.equal(takeSlot('slow', now + 10_001), true);
 });

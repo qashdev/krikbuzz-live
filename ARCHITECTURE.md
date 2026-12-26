@@ -57,7 +57,7 @@ Placing a prediction takes a shared lock on the match row and bowling takes an e
 
 - **Old balls are deleted.** The last 6 loops are kept (about an hour or more). Without this the table would pass a million rows by 31 January. A fan away longer starts from the current match.
 - **The demo is scripted.** The same 4 matches repeat, which keeps AI use small. A private seed stops anyone reading the results from this repo.
-- **Moderation fails open.** A slow Gemini call gets a backup request after 1 s. If neither answers within about 5 s, a word list decides alone, so subtle abuse can pass.
+- **Moderation fails open.** A slow Gemini call gets a backup request after 1.5 s. If neither answers within about 5 s, a word list decides alone, so subtle abuse can pass.
 - **Chat, question and login limits are in memory.** With several instances they would need to move to Redis.
 
 ## What breaks first at 100,000 fans
