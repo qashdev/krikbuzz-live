@@ -20,7 +20,7 @@ const fakeGemini = http.createServer(async (req, res) => {
   let body = '';
   for await (const chunk of req) body += chunk;
   const reply = await gemini(JSON.parse(JSON.parse(body).contents[0].parts[0].text));
-  if (reply === null) return res.writeHead(500).end();
+  if (reply === null || reply === 429) return res.writeHead(reply ?? 500).end();
   res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }));
 }).listen(0);
 await once(fakeGemini, 'listening');
@@ -287,4 +287,13 @@ test('ask can compare two players', async () => {
   assert.ok(grounded);
   assert.match(answer, /Dev Kulkarni.*Karan Malhotra/);
   gemini = () => null;
+});
+
+test('commentary hitting the usage limit does not switch off questions', async () => {
+  let limited = 0;
+  gemini = (input) => (Array.isArray(input) ? (limited++, 429) : [{ lookup: 'top_scorer' }]);
+  for (let i = 0; i < 600 && !limited; i++) { await bowlMany(1); await new Promise((r) => setTimeout(r, 2)); }
+  assert.ok(limited, 'commentary was never asked for');
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal((await api(demo('ask'), { body: { question: 'kaun aage hai runs mein' } })).body.grounded, true);
 });

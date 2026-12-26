@@ -75,12 +75,12 @@ export async function prepareCommentary(game, idx) {
   const upcoming = [...generateMatch(game).slice(idx), ...generateMatch(game + 1)].slice(0, AHEAD * 2);
   const isMissing = (ball) => !lines.has(factKey(ball)) && (tries.get(factKey(ball)) ?? 0) < 3;
   if (!upcoming.slice(0, AHEAD).some(isMissing)) return;
-  const batch = [...new Map(upcoming.filter(isMissing).map((ball) => [factKey(ball), ball])).values()].slice(0, AHEAD);
+  const batch = [...new Map(upcoming.filter(isMissing).map((ball) => [factKey(ball), ball])).values()];
 
   running = true;
   try {
     const result = await askLLM({
-      system: SYSTEM, schema: SCHEMA, timeoutMs: 30_000,
+      system: SYSTEM, schema: SCHEMA, timeoutMs: 45_000, background: true,
       input: batch.map((ball, id) => ({ id, ...facts(ball) })),
     });
     if (Array.isArray(result)) for (const ball of batch) tries.set(factKey(ball), (tries.get(factKey(ball)) ?? 0) + 1);

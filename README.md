@@ -37,7 +37,9 @@ npm run load -- https://your-live-link     # 50 fans, every ball within 1 s, the
 ## Test logins
 
 - Fan: create one in the app
-- Admin: set by `ADMIN_EMAIL` and `ADMIN_PASSWORD` on the server. _Add the judges' login here_
+- Admin, for this contest only: `judge@example.com` / `wh6x3q5g4b7okpjv`
+
+The admin can bowl extra balls with `POST /api/matches/demo/simulate`. On your own server, set `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 ## Feature status
 
@@ -61,5 +63,8 @@ npm run load -- https://your-live-link     # 50 fans, every ball within 1 s, the
 | Date | Tool | Used for |
 |---|---|---|
 | 23 Dec | Claude | First version of the server, web app, tests and docs, from the brief |
+| 23 Dec | Claude | AWS setup script, and fixes after testing with real Gemini: slow moderation, comparing players |
+| 24 Dec | Claude | Label on the last match's summary, study notes for the walkthrough |
+| 26 Dec | Claude | Pre-submission check, and separate usage-limit pauses for commentary and live requests |
 
 At run time the app uses Gemini for commentary, chat moderation, picking lookups for questions, and innings summaries.

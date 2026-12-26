@@ -47,7 +47,7 @@ Reading first and joining second would lose a ball bowled in between. If Redis d
 - **Commentary:** the AI gets only the bowler, batter and result. A line is dropped if it has any digit, another player's name, or a result that does not match the ball. A plain template line is shown instead.
 - **Summary:** every number must be in the facts the AI was given. Limit: this check would not catch a true number used in the wrong place.
 
-The AI never holds up a ball. Lines are written about 75 seconds before they are needed, and with no AI at all the app still works.
+The AI never holds up a ball. Lines are written about 75 seconds before they are needed, and with no AI at all the app still works. If commentary hits Gemini's usage limit, only commentary pauses. Questions and moderation keep going.
 
 ## Predictions
 
